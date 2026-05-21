@@ -4,6 +4,7 @@ import { PAGE_QUERY_RESULT } from "@/sanity.types";
 import GridCard from "./grid-card";
 import PricingCard from "./pricing-card";
 import GridPost from "./grid-post";
+import GridProject from "./grid-project";
 
 type Block = NonNullable<NonNullable<PAGE_QUERY_RESULT>["blocks"]>[number];
 type GridRow = Extract<Block, { _type: "grid-row" }>;
@@ -17,6 +18,7 @@ const componentMap: {
   "grid-card": GridCard,
   "pricing-card": PricingCard,
   "grid-post": GridPost,
+  "grid-project": GridProject,
 };
 
 export default function GridRow({
@@ -28,7 +30,7 @@ export default function GridRow({
   return (
     <SectionContainer color={colorVariant} padding={padding}>
       {columns && columns?.length > 0 && (
-        <div className={cn(`grid grid-cols-1 gap-6`, `lg:${gridColumns}`)}>
+        <div className={cn(`grid grid-cols-1 gap-10`, `lg:${gridColumns}`)}>
           {columns.map((column) => {
             const Component = componentMap[column._type];
             if (!Component) {

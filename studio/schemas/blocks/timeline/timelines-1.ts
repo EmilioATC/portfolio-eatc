@@ -3,28 +3,45 @@ import { defineField, defineType } from "sanity";
 export default defineType({
   name: "timelines-1",
   type: "object",
-  title: "Timelines 1",
+  title: "Timeline Item (Experience)",
   fields: [
     defineField({
-      name: "title",
+      name: "role",
+      title: "Role / Title",
       type: "string",
     }),
     defineField({
-      name: "tagLine",
-      title: "Tag Line",
-      description:
-        "A short tag line to display under the title, e.g. date, location, job title, etc.",
+      name: "company",
+      title: "Company / Institution",
       type: "string",
     }),
     defineField({
-      name: "body",
-      title: "Body",
-      type: "block-content",
+      name: "period",
+      title: "Period",
+      type: "string",
+    }),
+    defineField({
+      name: "description",
+      title: "Description",
+      type: "text",
+    }),
+    defineField({
+      name: "colorGradient",
+      title: "Color Gradient",
+      type: "string",
+      options: {
+        list: [
+          { title: "Blue -> Cyan", value: "from-[#0A5F83] to-[#89CBD0]" },
+          { title: "Cyan -> Blue", value: "from-[#89CBD0] to-[#0A5F83]" },
+          { title: "Dark -> Blue", value: "from-[#1E303D] to-[#0A5F83]" },
+        ],
+      },
     }),
   ],
   preview: {
     select: {
-      title: "title",
+      title: "role",
+      subtitle: "company",
     },
   },
 });

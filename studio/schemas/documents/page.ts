@@ -53,6 +53,8 @@ export default defineType({
         { type: "faqs" },
         { type: "form-newsletter" },
         { type: "all-posts" },
+        { type: "tabs-row" },
+        { type: "profile-card" },
       ],
       options: {
         insertMenu: {
@@ -61,6 +63,11 @@ export default defineType({
               name: "hero",
               title: "Hero",
               of: ["hero-1", "hero-2"],
+            },
+            {
+              name: "about",
+              title: "About / Profile",
+              of: ["profile-card", "tabs-row"],
             },
             {
               name: "logo-cloud",

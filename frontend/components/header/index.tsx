@@ -9,16 +9,18 @@ export default async function Header() {
   const settings = await fetchSanitySettings();
   const navigation = await fetchSanityNavigation();
   return (
-    <header className="sticky top-0 w-full border-border/40 bg-background/95 z-50">
-      <div className="container flex items-center justify-between h-14">
-        <Link href="/" aria-label="Home page">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border shadow-lg transition-all duration-300">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+        <Link href="/" aria-label="Home page" className="flex items-center gap-2 group transition-all hover:opacity-90">
           <Logo settings={settings} />
         </Link>
-        <div className="hidden xl:flex gap-7 items-center justify-between">
+        <div className="hidden md:flex gap-4 items-center">
           <DesktopNav navigation={navigation} />
-          <ModeToggle />
+          <div className="ml-2 pl-4 border-l border-border h-6 flex items-center">
+            <ModeToggle />
+          </div>
         </div>
-        <div className="flex items-center xl:hidden">
+        <div className="flex items-center md:hidden gap-2">
           <ModeToggle />
           <MobileNav navigation={navigation} settings={settings} />
         </div>

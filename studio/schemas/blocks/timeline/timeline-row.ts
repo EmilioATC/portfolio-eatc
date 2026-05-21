@@ -1,13 +1,30 @@
-import { defineType, defineField } from "sanity";
+import { defineField, defineType } from "sanity";
 import { ArrowDownNarrowWide } from "lucide-react";
 
 export default defineType({
   name: "timeline-row",
   type: "object",
-  title: "Timeline Row",
+  title: "Timeline Row (Experience)",
   description: "Row of Timeline Sections",
   icon: ArrowDownNarrowWide,
   fields: [
+    defineField({
+      name: "title",
+      type: "string",
+      description: "Section Title, e.g., 'Trayectoria Profesional'",
+    }),
+    defineField({
+      name: "icon",
+      type: "string",
+      description: "Icon name, e.g., 'briefcase'",
+      options: {
+        list: [
+          { title: "Briefcase", value: "briefcase" },
+          { title: "Graduation Cap", value: "graduation-cap" },
+          { title: "Star", value: "star" },
+        ],
+      },
+    }),
     defineField({
       name: "padding",
       type: "section-padding",
@@ -36,11 +53,12 @@ export default defineType({
   ],
   preview: {
     select: {
-      subtitle: "timelines.0.title",
+      title: "title",
+      subtitle: "timelines.0.role",
     },
-    prepare({ subtitle }) {
+    prepare({ title, subtitle }) {
       return {
-        title: "Timelines Row",
+        title: title || "Timeline Row",
         subtitle,
       };
     },

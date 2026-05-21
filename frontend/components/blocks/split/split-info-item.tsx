@@ -1,10 +1,16 @@
 "use client";
+
+/**
+ * Description: Individual info item for split sections with icon/image support and technology tags.
+ * Function: Renders a high-impact informational card with glassmorphism and animated hover effects.
+ * Author: Emilio Torres
+ */
+
 import PortableTextRenderer from "@/components/portable-text-renderer";
 import { Badge } from "@/components/ui/badge";
 import Image from "next/image";
 import { urlFor } from "@/sanity/lib/image";
-import { motion, useInView } from "motion/react";
-import { useRef } from "react";
+import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 import { PAGE_QUERY_RESULT } from "@/sanity.types";
 
@@ -16,71 +22,56 @@ type SplitInfoList = Extract<
 >;
 type SplitInfoItem = NonNullable<SplitInfoList["list"]>[number];
 
-export default function SplitCardsItem({
+interface SplitInfoItemProps extends SplitInfoItem {
+  index?: number;
+}
+
+export default function SplitInfoItem({
   image,
   title,
   body,
   tags,
-}: SplitInfoItem) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, {
-    amount: 1,
-  });
-
+  index = 0,
+}: SplitInfoItemProps) {
   return (
     <motion.div
-      ref={ref}
+      initial={{ opacity: 0, x: 20 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true }}
+      transition={{ delay: index * 0.1 }}
       className={cn(
-        "border border-primary rounded-3xl px-6 lg:px-8 py-6 lg:py-8 transition-colors duration-1000 ease-in-out",
-        isInView ? "bg-foreground/85" : "bg-background",
+        "border-2 border-primary/20 rounded-3xl px-8 py-8 bg-card/50 backdrop-blur-xl hover:border-primary/50 hover:shadow-2xl transition-all group",
       )}
     >
-      <div
-        className={cn(
-          "flex flex-col gap-4 transition-colors duration-1000 ease-in-out",
-          isInView ? "text-background" : "text-foreground",
-        )}
-      >
-        <div className="flex items-center gap-2">
+      <div className="flex flex-col gap-6 text-foreground">
+        <div className="flex items-center gap-4">
           {image && image.asset?._id && (
-            <div className="shrink-0 w-10 h-10 flex items-center justify-center">
+            <div className="shrink-0 w-14 h-14 bg-secondary rounded-2xl border border-primary/30 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform overflow-hidden">
               <Image
                 src={urlFor(image).url()}
-                alt={image.alt || ""}
-                placeholder={
-                  image?.asset?.metadata?.lqip &&
-                  image?.asset?.mimeType !== "image/svg+xml"
-                    ? "blur"
-                    : undefined
-                }
-                blurDataURL={image?.asset?.metadata?.lqip || ""}
-                width={image.asset?.metadata?.dimensions?.width || 40}
-                height={image?.asset?.metadata?.dimensions?.height || 40}
+                alt={image.alt || "Icon"}
+                width={56}
+                height={56}
+                className="object-contain p-2"
               />
             </div>
           )}
           {title && (
-            <div className="text-xl font-semibold leading-[1.1]">{title}</div>
+            <div className="text-2xl font-bold leading-tight group-hover:text-primary transition-colors">{title}</div>
           )}
         </div>
-        {body && <PortableTextRenderer value={body} />}
+        {body && (
+          <div className="text-muted-foreground text-lg leading-relaxed font-medium">
+            <PortableTextRenderer value={body} />
+          </div>
+        )}
       </div>
-      {tags && (
-        <div
-          className={cn(
-            "flex flex-wrap gap-3 mt-4 transition-colors duration-1000 ease-in-out",
-            isInView ? "text-background" : "text-foreground",
-          )}
-        >
+      {tags && tags.length > 0 && (
+        <div className="flex flex-wrap gap-2 mt-6">
           {tags.map((tag) => (
             <Badge
               key={tag}
-              className={cn(
-                "transition-colors duration-1000 ease-in-out",
-                isInView
-                  ? "bg-background text-foreground"
-                  : "bg-foreground text-background",
-              )}
+              className="bg-primary/10 text-primary border-primary/30 hover:bg-primary hover:text-primary-foreground transition-all font-bold"
             >
               {tag}
             </Badge>

@@ -12,6 +12,8 @@ export const gridCardQuery = groq`
     image{
       ${imageQuery}
     },
+    icon,
+    technologies,
     link{
       ${linkQuery}
     },

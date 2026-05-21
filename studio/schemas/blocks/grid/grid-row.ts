@@ -35,6 +35,7 @@ export default defineType({
       of: [
         { type: "grid-card" },
         { type: "grid-post" },
+        { type: "grid-project" },
         { type: "pricing-card" },
       ],
       options: {

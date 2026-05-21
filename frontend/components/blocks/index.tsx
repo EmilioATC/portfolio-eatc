@@ -12,6 +12,8 @@ import LogoCloud1 from "@/components/blocks/logo-cloud/logo-cloud-1";
 import FAQs from "@/components/blocks/faqs";
 import FormNewsletter from "@/components/blocks/forms/newsletter";
 import AllPosts from "@/components/blocks/all-posts";
+import ProfileCard from "@/components/blocks/profile-card";
+import TabsRow from "@/components/blocks/tabs-row";
 
 type Block = NonNullable<NonNullable<PAGE_QUERY_RESULT>["blocks"]>[number];
 
@@ -31,6 +33,8 @@ const componentMap: {
   faqs: FAQs,
   "form-newsletter": FormNewsletter,
   "all-posts": AllPosts,
+  "profile-card": ProfileCard,
+  "tabs-row": TabsRow,
 };
 
 export default function Blocks({ blocks }: { blocks: Block[] }) {

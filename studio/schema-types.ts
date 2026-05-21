@@ -7,6 +7,7 @@ import faq from "./schemas/documents/faq";
 import testimonial from "./schemas/documents/testimonial";
 import navigation from "./schemas/documents/navigation";
 import settings from "./schemas/documents/settings";
+import project from "./schemas/documents/project";
 
 // Schema UI shared objects
 import blockContent from "./schemas/blocks/shared/block-content";
@@ -28,6 +29,7 @@ import splitInfo from "./schemas/blocks/split/split-info";
 import gridCard from "./schemas/blocks/grid/grid-card";
 import pricingCard from "./schemas/blocks/grid/pricing-card";
 import gridPost from "./schemas/blocks/grid/grid-post";
+import gridProject from "./schemas/blocks/grid/grid-project";
 import gridRow from "./schemas/blocks/grid/grid-row";
 import carousel1 from "./schemas/blocks/carousel/carousel-1";
 import carousel2 from "./schemas/blocks/carousel/carousel-2";
@@ -38,6 +40,8 @@ import logoCloud1 from "./schemas/blocks/logo-cloud/logo-cloud-1";
 import faqs from "./schemas/blocks/faqs";
 import newsletter from "./schemas/blocks/forms/newsletter";
 import allPosts from "./schemas/blocks/all-posts";
+import profileCard from "./schemas/blocks/profile-card";
+import tabsRow from "./schemas/blocks/tabs-row";
 
 export const schemaTypes = [
   // documents
@@ -49,6 +53,7 @@ export const schemaTypes = [
   testimonial,
   navigation,
   settings,
+  project,
   // shared objects
   blockContent,
   link,
@@ -69,6 +74,7 @@ export const schemaTypes = [
   gridCard,
   pricingCard,
   gridPost,
+  gridProject,
   gridRow,
   carousel1,
   carousel2,
@@ -79,4 +85,6 @@ export const schemaTypes = [
   faqs,
   newsletter,
   allPosts,
+  profileCard,
+  tabsRow,
 ];

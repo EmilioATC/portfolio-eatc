@@ -1,9 +1,15 @@
 "use client";
+
+/**
+ * Description: Individual card item for split lists with modern glassmorphism and teal highlights.
+ * Function: Displays a summary card with a tagline, title, and body text within a split section.
+ * Author: Emilio Torres
+ */
+
 import PortableTextRenderer from "@/components/portable-text-renderer";
 import { cn } from "@/lib/utils";
-import { motion, useInView } from "motion/react";
-import { useRef } from "react";
-import { PAGE_QUERY_RESULT, ColorVariant } from "@/sanity.types";
+import { motion } from "motion/react";
+import { PAGE_QUERY_RESULT } from "@/sanity.types";
 
 type Block = NonNullable<NonNullable<PAGE_QUERY_RESULT>["blocks"]>[number];
 type SplitRow = Extract<Block, { _type: "split-row" }>;
@@ -14,58 +20,38 @@ type SplitCardsList = Extract<
 type SplitCardItem = NonNullable<NonNullable<SplitCardsList["list"]>[number]>;
 
 interface SplitCardsItemProps extends SplitCardItem {
-  color?: ColorVariant;
+  color?: string;
+  index?: number;
 }
 
 export default function SplitCardsItem({
-  color,
   tagLine,
   title,
   body,
+  index = 0,
 }: SplitCardsItemProps) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, {
-    amount: 1,
-  });
-
   return (
     <motion.div
-      ref={ref}
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ delay: index * 0.1 }}
       className={cn(
-        "flex flex-col items-start border border-primary rounded-3xl px-6 lg:px-8 py-6 lg:py-8 transition-colors duration-1000 ease-in-out",
-        isInView ? "bg-foreground/85" : "bg-background",
-        color === "primary" ? "text-background" : undefined,
+        "flex flex-col items-start border-2 border-primary/20 rounded-3xl px-8 py-8 bg-card/50 backdrop-blur-xl hover:border-primary/50 hover:shadow-2xl transition-all group h-full",
       )}
     >
       {tagLine && (
-        <div
-          className={cn(
-            "font-bold text-2xl lg:text-3xl transition-colors duration-1000 ease-in-out",
-            isInView ? "text-background" : "text-foreground",
-            color === "primary" ? "text-background" : undefined,
-          )}
-        >
+        <div className="font-bold text-lg lg:text-xl text-primary mb-2 uppercase tracking-widest">
           {tagLine}
         </div>
       )}
       {title && (
-        <div
-          className={cn(
-            "my-2 font-semibold text-xl transition-colors duration-1000 ease-in-out",
-            isInView ? "text-background" : "text-foreground",
-            color === "primary" ? "text-background" : undefined,
-          )}
-        >
+        <div className="mb-4 font-bold text-2xl text-foreground group-hover:text-primary transition-colors">
           {title}
         </div>
       )}
       {body && (
-        <div
-          className={cn(
-            "transition-colors duration-1000 ease-in-out",
-            isInView ? "text-background" : "text-foreground",
-          )}
-        >
+        <div className="text-muted-foreground text-lg leading-relaxed font-medium">
           <PortableTextRenderer value={body} />
         </div>
       )}

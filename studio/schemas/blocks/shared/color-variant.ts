@@ -6,6 +6,9 @@ export const COLOR_VARIANTS = [
   { title: "Secondary", value: "secondary" },
   { title: "Card", value: "card" },
   { title: "Accent", value: "accent" },
+  { title: "Slate (Dark)", value: "slate" },
+  { title: "Deep Blue", value: "deep-blue" },
+  { title: "Teal", value: "teal" },
   { title: "Destructive", value: "destructive" },
   { title: "Muted", value: "muted" },
 ];

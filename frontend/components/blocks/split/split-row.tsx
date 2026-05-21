@@ -5,6 +5,7 @@ import SplitContent from "./split-content";
 import SplitCardsList from "./split-cards-list";
 import SplitImage from "./split-image";
 import SplitInfoList from "./split-info-list";
+import ProfileCard from "../profile-card";
 
 type Block = NonNullable<NonNullable<PAGE_QUERY_RESULT>["blocks"]>[number];
 type SplitRow = Extract<Block, { _type: "split-row" }>;
@@ -19,6 +20,7 @@ const componentMap: {
   "split-cards-list": SplitCardsList,
   "split-image": SplitImage,
   "split-info-list": SplitInfoList,
+  "profile-card": ProfileCard,
 };
 
 export default function SplitRow({

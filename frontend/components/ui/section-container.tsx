@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 import { SectionPadding, ColorVariant } from "@/sanity.types";
+import { stegaClean } from "@sanity/client/stega";
 
 interface SectionContainerProps {
   color?: ColorVariant | null;
@@ -14,12 +15,18 @@ export default function SectionContainer({
   children,
   className,
 }: SectionContainerProps) {
+  const bgColor = stegaClean(color);
+  
   return (
     <div
       className={cn(
-        `bg-${color} relative`,
-        padding?.top ? "pt-16 xl:pt-20" : undefined,
-        padding?.bottom ? "pb-16 xl:pb-20" : undefined,
+        bgColor === "slate" ? "bg-slate" : 
+        bgColor === "deep-blue" ? "bg-deep-blue" : 
+        bgColor === "teal" ? "bg-teal" : 
+        `bg-${color}`,
+        "relative",
+        padding?.top ? "pt-24 lg:pt-32 xl:pt-40" : undefined,
+        padding?.bottom ? "pb-24 lg:pb-32 xl:pb-40" : undefined,
         className
       )}
     >

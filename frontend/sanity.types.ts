@@ -15,6 +15,15 @@
 export declare const internalGroqTypeReferenceTo: unique symbol;
 
 // Source: schema.json
+export type CodeCard = {
+  name?: string;
+  passion?: string;
+  superpower?: string;
+  mission?: string;
+  skills?: Array<string>;
+  status?: string;
+};
+
 export type Price = {
   value?: number;
   period?: string;
@@ -40,6 +49,50 @@ export type MetaImage = {
   hotspot?: SanityImageHotspot;
   crop?: SanityImageCrop;
   _type: "image";
+};
+
+export type TabsRow = {
+  _type: "tabs-row";
+  padding?: SectionPadding;
+  colorVariant?: ColorVariant;
+  tabs?: Array<{
+    label?: string;
+    type?: "skills" | "items";
+    skills?: Array<{
+      name?: string;
+      level?: number;
+      _key: string;
+    }>;
+    items?: Array<{
+      title?: string;
+      subtitle?: string;
+      period?: string;
+      description?: string;
+      _key: string;
+    }>;
+    _type: "tab";
+    _key: string;
+  }>;
+};
+
+export type ProfileCard = {
+  _type: "profile-card";
+  name?: string;
+  role?: string;
+  bio?: string;
+  infoItems?: Array<{
+    label?: string;
+    value?: string;
+    icon?:
+      | "map-pin"
+      | "mail"
+      | "briefcase"
+      | "graduation-cap"
+      | "award"
+      | "phone";
+    _key: string;
+  }>;
+  philosophy?: string;
 };
 
 export type AllPosts = {
@@ -110,13 +163,20 @@ export type Cta1 = {
 
 export type Timelines1 = {
   _type: "timelines-1";
-  title?: string;
-  tagLine?: string;
-  body?: BlockContent;
+  role?: string;
+  company?: string;
+  period?: string;
+  description?: string;
+  colorGradient?:
+    | "from-[#0A5F83] to-[#89CBD0]"
+    | "from-[#89CBD0] to-[#0A5F83]"
+    | "from-[#1E303D] to-[#0A5F83]";
 };
 
 export type TimelineRow = {
   _type: "timeline-row";
+  title?: string;
+  icon?: "briefcase" | "graduation-cap" | "star";
   padding?: SectionPadding;
   colorVariant?: ColorVariant;
   timelines?: Array<
@@ -213,6 +273,8 @@ export type GridCard = {
     alt?: string;
     _type: "image";
   };
+  icon?: "layout" | "database" | "cpu" | "globe" | "sparkles";
+  technologies?: Array<string>;
   link?: Link;
 };
 
@@ -297,6 +359,9 @@ export type SplitRow = {
     | ({
         _key: string;
       } & SplitInfoList)
+    | ({
+        _key: string;
+      } & ProfileCard)
   >;
 };
 
@@ -327,13 +392,14 @@ export type Hero1 = {
   _type: "hero-1";
   tagLine?: string;
   title?: string;
+  highlightedWord?: string;
+  description?: string;
   body?: BlockContent;
   image?: {
     asset?: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
     crop?: SanityImageCrop;
-    alt?: string;
     _type: "image";
   };
   links?: Array<
@@ -341,6 +407,18 @@ export type Hero1 = {
       _key: string;
     } & Link
   >;
+  socialLinks?: Array<{
+    platform?: "github" | "linkedin" | "email";
+    url?: string;
+    _key: string;
+  }>;
+  codeCard?: CodeCard;
+  stats?: Array<{
+    value?: string;
+    label?: string;
+    icon?: "star" | "trending-up" | "users";
+    _key: string;
+  }>;
 };
 
 export type SectionPadding = {
@@ -363,6 +441,9 @@ export type ColorVariant =
   | "secondary"
   | "card"
   | "accent"
+  | "slate"
+  | "deep-blue"
+  | "teal"
   | "destructive"
   | "muted";
 
@@ -570,6 +651,12 @@ export type Page = {
     | ({
         _key: string;
       } & AllPosts)
+    | ({
+        _key: string;
+      } & TabsRow)
+    | ({
+        _key: string;
+      } & ProfileCard)
   >;
   meta?: Meta;
   orderRank?: string;
@@ -756,10 +843,13 @@ export type Geopoint = {
 };
 
 export type AllSanitySchemaTypes =
+  | CodeCard
   | Price
   | Meta
   | SanityImageAssetReference
   | MetaImage
+  | TabsRow
+  | ProfileCard
   | AllPosts
   | FormNewsletter
   | FaqReference
@@ -1291,7 +1381,6 @@ export type PAGE_QUERY_RESULT = {
           media?: unknown;
           hotspot?: SanityImageHotspot;
           crop?: SanityImageCrop;
-          alt?: string;
           _type: "image";
         } | null;
         links: Array<{
@@ -1692,6 +1781,7 @@ export type PAGE_QUERY_RESULT = {
                 tags: Array<string> | null;
               }> | null;
             }
+          | {}
         > | null;
       }
     | {
@@ -1700,69 +1790,12 @@ export type PAGE_QUERY_RESULT = {
         padding: SectionPadding | null;
         colorVariant: ColorVariant | null;
         timelines: Array<{
-          title: string | null;
-          tagLine: string | null;
-          body: Array<
-            | {
-                children?: Array<{
-                  marks?: Array<string>;
-                  text?: string;
-                  _type: "span";
-                  _key: string;
-                }>;
-                style?: "blockquote" | "h1" | "h2" | "h3" | "h4" | "normal";
-                listItem?: "bullet" | "number";
-                markDefs: Array<{
-                  isExternal?: boolean;
-                  internalLink?: PageReference | PostReference;
-                  href: string | "/" | null;
-                  target?: boolean;
-                  _type: "link";
-                  _key: string;
-                }> | null;
-                level?: number;
-                _type: "block";
-                _key: string;
-              }
-            | {
-                _key: string;
-                _type: "code";
-                language?: string;
-                filename?: string;
-                code?: string;
-                highlightedLines?: Array<number>;
-                markDefs: null;
-              }
-            | {
-                asset: {
-                  _id: string;
-                  url: string | null;
-                  mimeType: string | null;
-                  metadata: {
-                    lqip: string | null;
-                    dimensions: {
-                      width: number | null;
-                      height: number | null;
-                    } | null;
-                  } | null;
-                } | null;
-                media?: unknown;
-                hotspot?: SanityImageHotspot;
-                crop?: SanityImageCrop;
-                alt?: string;
-                _type: "image";
-                _key: string;
-                markDefs: null;
-              }
-            | {
-                videoId?: string;
-                _type: "youtube";
-                _key: string;
-                markDefs: null;
-              }
-          > | null;
+          title: null;
+          tagLine: null;
+          body: null;
         }> | null;
       }
+    | {}
   > | null;
   meta: {
     title: string | null;

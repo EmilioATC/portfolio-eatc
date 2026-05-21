@@ -6,6 +6,8 @@ import { SETTINGS_QUERY_RESULT } from "@/sanity.types";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 
+import { Code2 } from "lucide-react";
+
 export default function Logo({
   settings,
 }: {
@@ -57,8 +59,13 @@ export default function Logo({
       priority
     />
   ) : (
-    <span className="text-lg font-semibold tracking-tighter">
-      {settings?.siteName || "Logo"}
-    </span>
+    <div className="flex items-center gap-2">
+      <div className="p-2 bg-primary rounded-xl shadow-lg transition-transform group-hover:scale-110">
+        <Code2 className="size-5 text-primary-foreground" />
+      </div>
+      <span className="text-2xl font-black tracking-tight text-primary">
+        JP <span className="text-foreground">Dev</span>
+      </span>
+    </div>
   );
 }

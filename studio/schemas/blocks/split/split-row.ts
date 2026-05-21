@@ -32,6 +32,7 @@ export default defineType({
         { type: "split-cards-list" },
         { type: "split-image" },
         { type: "split-info-list" },
+        { type: "profile-card" },
       ],
       validation: (rule) => rule.max(2),
       options: {
